@@ -1,0 +1,110 @@
++---------------------------+
+|           Main            |
++---------------------------+
+|                           |
++---------------------------+
+| + main(args: String[]):void|
++---------------------------+
+              |
+              | creates
+              v
++---------------------------+
+|           Menu            |
++---------------------------+
+| - input: Scanner          |
+| - shoppingList: ShoppingList |
+| - budget: Budget          |
+| - stateTax: StateTax      |
+| - taxCalculator: TaxCalculator |
++---------------------------+
+| + Menu()                  |
+| + run(): void             |
+| - displayMenu(): void     |
+| - addItem(): void         |
+| - removeItem(): void      |
+| - updateItem(): void      |
+| - setBudget(): void       |
+| - selectState(): void     |
+| - calculateTotal(): void  |
+| - viewBudget(): void      |
+| - readInt(): int          |
+| - readMoney(): BigDecimal |
+| - readYesNo(): boolean    |
++---------------------------+
+       |       |       |
+       |       |       |
+       v       v       v
+
++---------------------------+
+|       ShoppingList        |
++---------------------------+
+| - items: ArrayList<GroceryItem> |
++---------------------------+
+| + ShoppingList()          |
+| + addItem(item): void     |
+| + removeItem(index): void |
+| + updateItem(index, price, quantity): void |
+| + displayList(): void     |
+| + getSubtotal(): BigDecimal |
+| + getTaxableSubtotal(): BigDecimal |
+| + saveList(filename): void|
+| + loadList(filename): void|
++---------------------------+
+              |
+              | contains
+              v
++---------------------------+
+|        GroceryItem        |
++---------------------------+
+| - name: String            |
+| - price: BigDecimal       |
+| - quantity: int           |
+| - taxable: boolean        |
++---------------------------+
+| + GroceryItem(...)        |
+| + getName(): String       |
+| + getPrice(): BigDecimal  |
+| + getQuantity(): int      |
+| + isTaxable(): boolean    |
+| + getTotalPrice(): BigDecimal |
+| + toString(): String      |
++---------------------------+
+
+
++---------------------------+
+|          Budget           |
++---------------------------+
+| - budgetAmount: BigDecimal|
++---------------------------+
+| + setBudget(amount): void |
+| + getBudgetAmount(): BigDecimal |
+| + getRemainingBudget(total): BigDecimal |
+| + isOverBudget(total): boolean |
+| + hasBudget(): boolean    |
+| + displayBudgetStatus(total): void |
++---------------------------+
+
+
++---------------------------+
+|         StateTax          |
++---------------------------+
+| - stateName: String       |
+| - groceryTaxRate: BigDecimal |
++---------------------------+
+| + setState(stateName): void |
+| + setTaxRate(rate): void  |
+| + getStateName(): String  |
+| + getTaxRate(): BigDecimal|
+| + hasState(): boolean     |
+| + isIndiana(): boolean    |
++---------------------------+
+
+
++---------------------------+
+|       TaxCalculator       |
++---------------------------+
+|                           |
++---------------------------+
+| + calculateTax(list, stateTax): BigDecimal |
+| + calculateFinalTotal(list, stateTax): BigDecimal |
++---------------------------+
